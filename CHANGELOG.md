@@ -2,6 +2,16 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-01] - 2026-12-20
+
+### Added
+- Reproducible extraction script `tools/extract_assets.py` and asset catalog `docs/assets.md`.
+- 7 lossless transparent WebP mascot poses in `core/designsystem/src/main/res/drawable-nodpi/`.
+- Adaptive launcher icon (lavender background `#E9E6FA`, mascot foreground, Android 13+ monochrome silhouette layer) wired into `app/src/main/AndroidManifest.xml`.
+- Bundled static TTF fonts: Nunito (600/700/800), Commissioner (400/500), and Source Code Pro (500/600).
+- Generated `LockItColorTokens` (Light, Dark, AMOLED) from the design system YAML plus unit tests in `ColorTokensTest`.
+- Step 01 manual test checklist (`docs/test-step-01.md`).
+
 ## [step-00] - 2026-12-20
 
 ### Added
