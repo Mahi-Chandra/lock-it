@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apps — Lock It</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amoled-surface': '#000000',
+        'amoled-surface-container-low': '#0B0A10',
+        'amoled-surface-container': '#14121C',
+        'amoled-surface-container-high': '#1E1B28',
+        'amoled-surface-container-highest': '#282434',
+        'amoled-on-surface': '#E6E0ED',
+        'amoled-on-surface-variant': '#C9C4D7',
+        'amoled-outline': '#938EA1',
+        'amoled-outline-variant': '#383444',
+        'amoled-primary': '#CABEFF',
+        'amoled-on-primary': '#32009A',
+        'amoled-primary-container': '#481BC6',
+        'amoled-on-primary-container': '#E6DEFF',
+        'amoled-secondary-container': '#322567',
+        'amoled-on-secondary-container': '#E6DEFF',
+        'amoled-tertiary-container': '#4C2700',
+        'amoled-on-tertiary-container': '#FFDCC2',
+        'amoled-error': '#FFB4AB',
+        'amoled-on-error': '#690005',
+        'amoled-error-container': '#93000A',
+        'amoled-on-error-container': '#FFDAD6',
+        'light-primary': '#5E3BDB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7858F5',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#615599',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BFB2FD',
+        'light-on-secondary-container': '#4D4184',
+        'light-tertiary': '#8C4C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B06000',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8FF',
+        'light-on-background': '#1C1A24',
+        'light-surface': '#FDF8FF',
+        'light-surface-dim': '#DDD8E5',
+        'light-surface-bright': '#FDF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F1FF',
+        'light-surface-container': '#F1EBF9',
+        'light-surface-container-high': '#EBE6F3',
+        'light-surface-container-highest': '#E6E0ED',
+        'light-on-surface': '#1C1A24',
+        'light-surface-variant': '#E6DFF4',
+        'light-on-surface-variant': '#484555',
+        'light-outline': '#797586',
+        'light-outline-variant': '#C9C4D7',
+        'light-inverse-surface': '#312F39',
+        'light-inverse-on-surface': '#F4EEFC',
+        'light-inverse-primary': '#CABEFF',
+        'dark-primary': '#CABEFF',
+        'dark-on-primary': '#32009A',
+        'dark-primary-container': '#947DFF',
+        'dark-on-primary-container': '#0A0032',
+        'dark-secondary': '#CABEFF',
+        'dark-on-secondary': '#322567',
+        'dark-secondary-container': '#4B3F82',
+        'dark-on-secondary-container': '#BCAEFA',
+        'dark-tertiary': '#FFB77B',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#D37B20',
+        'dark-on-tertiary-container': '#150700',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14121B',
+        'dark-on-background': '#E6E0ED',
+        'dark-surface': '#14121B',
+        'dark-surface-dim': '#14121B',
+        'dark-surface-bright': '#3A3842',
+        'dark-surface-container-lowest': '#0F0D16',
+        'dark-surface-container-low': '#1C1A24',
+        'dark-surface-container': '#201E28',
+        'dark-surface-container-high': '#2B2932',
+        'dark-surface-container-highest': '#36333D',
+        'dark-on-surface': '#E6E0ED',
+        'dark-surface-variant': '#484555',
+        'dark-on-surface-variant': '#C9C4D7',
+        'dark-outline': '#938EA1',
+        'dark-outline-variant': '#484555',
+        'dark-inverse-surface': '#E6E0ED',
+        'dark-inverse-on-surface': '#312F39',
+        'dark-inverse-primary': '#613EDE',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '20px',
+        'md': '24px',
+        'lg': '28px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+        'touch-target': '48px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-sm': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-sm-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.2px', fontWeight: '800' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 0.8, 0.15)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface px-page-margin py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="flex items-center gap-gutter-md">
+      <button id="open-drawer-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-touch-target h-touch-target rounded-full bg-light-surface-container-high text-light-on-surface shrink-0">
+        <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+      </button>
+      <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Apps</h1>
+    </header>
+
+    <!-- M3 Search Bar -->
+    <div class="flex items-center gap-gutter-md min-h-touch-target px-gutter-lg rounded-full bg-light-surface-container-high text-light-on-surface">
+      <span class="material-symbols-rounded text-light-on-surface-variant" aria-hidden="true">search</span>
+      <input type="search" placeholder="Search installed apps" aria-label="Search installed apps" class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="flex items-center gap-gutter-sm overflow-x-auto" role="group" aria-label="Filter apps">
+      <button data-component-id="chip-filter-inactive" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center justify-center min-h-touch-target px-gutter-lg rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md shrink-0">
+        <span data-design-text-token="label-md">All</span>
+      </button>
+      <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-touch-target px-gutter-lg rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md shrink-0">
+        <span class="material-symbols-rounded text-title-sm" aria-hidden="true">check</span>
+        <span data-design-text-token="label-md">Locked</span>
+      </button>
+      <button data-component-id="chip-filter-inactive" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center justify-center min-h-touch-target px-gutter-lg rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-md shrink-0">
+        <span data-design-text-token="label-md">Unlocked</span>
+      </button>
+    </div>
+
+    <!-- Installed Apps List (Icon + Name + Switch only) -->
+    <main class="flex flex-col gap-gutter-sm pb-gutter-xl">
+      <!-- App 1: Banking (Locked) -->
+      <div class="min-h-touch-target rounded-lg bg-light-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded" aria-hidden="true">account_balance</span>
+          </span>
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Banking</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer min-h-touch-target">
+          <input type="checkbox" checked aria-label="Lock Banking" class="sr-only peer">
+          <div class="w-14 h-8 rounded-full bg-light-surface-container-highest peer-checked:bg-light-primary transition-colors relative">
+            <span class="absolute top-1 left-1 w-6 h-6 rounded-full bg-light-outline peer-checked:translate-x-6 peer-checked:bg-light-on-primary transition-transform"></span>
+          </div>
+        </label>
+      </div>
+
+      <!-- App 2: Gallery (Locked) -->
+      <div class="min-h-touch-target rounded-lg bg-light-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded" aria-hidden="true">photo_library</span>
+          </span>
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Gallery</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer min-h-touch-target">
+          <input type="checkbox" checked aria-label="Lock Gallery" class="sr-only peer">
+          <div class="w-14 h-8 rounded-full bg-light-surface-container-highest peer-checked:bg-light-primary transition-colors relative">
+            <span class="absolute top-1 left-1 w-6 h-6 rounded-full bg-light-outline peer-checked:translate-x-6 peer-checked:bg-light-on-primary transition-transform"></span>
+          </div>
+        </label>
+      </div>
+
+      <!-- App 3: Mail (Locked) -->
+      <div class="min-h-touch-target rounded-lg bg-light-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-light-tertiary-container text-light-on-tertiary-container inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+          </span>
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mail</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer min-h-touch-target">
+          <input type="checkbox" checked aria-label="Lock Mail" class="sr-only peer">
+          <div class="w-14 h-8 rounded-full bg-light-surface-container-highest peer-checked:bg-light-primary transition-colors relative">
+            <span class="absolute top-1 left-1 w-6 h-6 rounded-full bg-light-outline peer-checked:translate-x-6 peer-checked:bg-light-on-primary transition-transform"></span>
+          </div>
+        </label>
+      </div>
+
+      <!-- App 4: Messages (Locked) -->
+      <div class="min-h-touch-target rounded-lg bg-light-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded" aria-hidden="true">chat</span>
+          </span>
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Messages</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer min-h-touch-target">
+          <input type="checkbox" checked aria-label="Lock Messages" class="sr-only peer">
+          <div class="w-14 h-8 rounded-full bg-light-surface-container-highest peer-checked:bg-light-primary transition-colors relative">
+            <span class="absolute top-1 left-1 w-6 h-6 rounded-full bg-light-outline peer-checked:translate-x-6 peer-checked:bg-light-on-primary transition-transform"></span>
+          </div>
+        </label>
+      </div>
+
+      <!-- App 5: Notes (Locked) -->
+      <div class="min-h-touch-target rounded-lg bg-light-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded" aria-hidden="true">edit_note</span>
+          </span>
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Notes</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer min-h-touch-target">
+          <input type="checkbox" checked aria-label="Lock Notes" class="sr-only peer">
+          <div class="w-14 h-8 rounded-full bg-light-surface-container-highest peer-checked:bg-light-primary transition-colors relative">
+            <span class="absolute top-1 left-1 w-6 h-6 rounded-full bg-light-outline peer-checked:translate-x-6 peer-checked:bg-light-on-primary transition-transform"></span>
+          </div>
+        </label>
+      </div>
+
+      <!-- App 6: Wallet (Locked) -->
+      <div class="min-h-touch-target rounded-lg bg-light-surface-container-low px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-md bg-light-tertiary-container text-light-on-tertiary-container inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded" aria-hidden="true">wallet</span>
+          </span>
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Wallet</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer min-h-touch-target">
+          <input type="checkbox" checked aria-label="Lock Wallet" class="sr-only peer">
+          <div class="w-14 h-8 rounded-full bg-light-surface-container-highest peer-checked:bg-light-primary transition-colors relative">
+            <span class="absolute top-1 left-1 w-6 h-6 rounded-full bg-light-outline peer-checked:translate-x-6 peer-checked:bg-light-on-primary transition-transform"></span>
+          </div>
+        </label>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

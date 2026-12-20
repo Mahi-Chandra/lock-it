@@ -1,0 +1,26 @@
+# Gradle / Build
+.gradle/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+.kotlin/
+
+# Local config
+local.properties
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Keystores (only the shared debug test keystore is committed)
+*.jks
+*.keystore
+!app/test-debug.keystore
+
+# OS / Misc
+.DS_Store
+Thumbs.db
+*.log
+*.hprof
