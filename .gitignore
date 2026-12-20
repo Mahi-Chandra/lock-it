@@ -24,3 +24,8 @@ captures/
 Thumbs.db
 *.log
 *.hprof
+
+# Local planning & progress notes (not pushed to GitHub)
+plan.md
+roadmap.md
+
