@@ -23,14 +23,14 @@ Design references use the folder names inside `design/lock_it_1/stitch_lock_it_a
 ## Phase 0 — Foundation
 
 ### Step 00 — Repo, CI, and design files
-- [ ] Clone the owner's repo. Add `.gitignore`, `README.md` (draft), `LICENSE` only if the owner asks, `CHANGELOG.md`.
-- [ ] Copy both design zips' contents into `design/lock_it_1/` and `design/lock_it_2/` untouched.
-- [ ] Create the multi-module Gradle project (see `plan.md` section 5), version catalog, Kotlin DSL, Hilt, Compose BOM, empty modules compile.
-- [ ] `app` shows a placeholder screen: "Lock It" text.
-- [ ] Generate the shared test keystore, commit `app/test-debug.keystore`, wire the `debug` signing config.
-- [ ] `.github/workflows/build.yml`: lint, unit tests, `assembleDebug`, upload artifact on push/PR; publish a Release with the APK on `step-*` tags.
-- [ ] Add ktlint/spotless and detekt, make them pass in CI.
-- [ ] Tag `step-00`. Confirm the APK installs on a phone.
+- [x] Clone the owner's repo. Add `.gitignore`, `README.md` (draft), `LICENSE` only if the owner asks, `CHANGELOG.md`.
+- [x] Copy both design zips' contents into `design/lock_it_1/` and `design/lock_it_2/` untouched.
+- [x] Create the multi-module Gradle project (see `plan.md` section 5), version catalog, Kotlin DSL, Hilt, Compose BOM, empty modules compile.
+- [x] `app` shows a placeholder screen: "Lock It" text.
+- [x] Generate the shared test keystore, commit `app/test-debug.keystore`, wire the `debug` signing config.
+- [x] `.github/workflows/build.yml`: lint, unit tests, `assembleDebug`, upload artifact on push/PR; publish a Release with the APK on `step-*` tags.
+- [x] Add ktlint/spotless and detekt, make them pass in CI.
+- [ ] Tag `step-00`. Confirm the APK installs on a phone. (Tagged & released; awaiting on-device install confirmation.)
 - **Done when:** a downloadable APK from GitHub Releases installs and opens.
 
 ### Step 01 — Assets and design tokens
@@ -187,7 +187,7 @@ Design references use the folder names inside `design/lock_it_1/stitch_lock_it_a
 
 | Step | Title | Status | Tag |
 |---|---|---|---|
-| 00 | Repo, CI, design files | ☐ | step-00 |
+| 00 | Repo, CI, design files | ☑ (CI green, pending phone install check) | step-00 |
 | 01 | Assets and tokens | ☐ | step-01 |
 | 02 | Theme and components | ☐ | step-02 |
 | 03 | Navigation shell | ☐ | step-03 |
