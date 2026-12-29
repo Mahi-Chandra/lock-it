@@ -10,7 +10,19 @@ naming:
     ignoreAnnotated:
       - 'Composable'
 
+complexity:
+  LongParameterList:
+    ignoreDefaultParameters: true
+    ignoreAnnotated:
+      - 'Composable'
+  LongMethod:
+    ignoreAnnotated:
+      - 'Composable'
+
 style:
+  UnusedPrivateMember:
+    ignoreAnnotated:
+      - 'Preview'
   MagicNumber:
     active: true
     ignoreNumbers:

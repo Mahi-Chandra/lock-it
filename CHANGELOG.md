@@ -2,6 +2,16 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-02] - 2026-12-29
+
+### Added
+- Core models in `:core:model`: `ThemeMode`, `LockType`, `Timeout` with unit tests.
+- `LockItTheme` supporting Light, Dark, and pure-black AMOLED modes, dynamic color on API 31+ with fallback static tokens below.
+- Design system typography (`Nunito`, `Commissioner`, `Source Code Pro`), shapes, spacing tokens, and motion specs.
+- Reusable Material 3 components with Compose previews: buttons (`LockItPrimaryButton`, `LockItTonalButton`, `LockItIconButton`), chips (`LockItFilterChip`, `LockItTimeoutChipGroup`), rows (`LockItAppSwitchRow`, `LockItSettingRow`), cards (`LockItThemeChoiceCard`, `LockItLockTypeCard`), `LockItBottomSheet`, `LockItDrawerItem`, `LockItTimerChip`, and `LockItStatusHeadline`.
+- Hidden debug-only Design Preview screen (tap "Lock It" 5 times in debug builds; excluded from release builds).
+- Unit tests in `LockItColorSchemesTest` and Step 02 manual test checklist (`docs/test-step-02.md`).
+
 ## [step-01] - 2026-12-20
 
 ### Added

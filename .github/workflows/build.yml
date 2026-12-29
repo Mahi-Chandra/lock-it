@@ -30,7 +30,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Run Spotless, Detekt, Lint, Unit Tests, and assembleDebug
-        run: ./gradlew spotlessCheck detekt lintDebug testDebugUnitTest assembleDebug --stacktrace
+        run: ./gradlew spotlessCheck detekt lintDebug :core:model:test :core:common:test testDebugUnitTest assembleDebug --stacktrace
 
       - name: Prepare APK artifact
         run: |

@@ -1,0 +1,126 @@
+package com.lockit.core.designsystem.theme
+
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+
+val LockItLightColorScheme: ColorScheme =
+    lightColorScheme(
+        primary = LockItColorTokens.Light.Primary,
+        onPrimary = LockItColorTokens.Light.OnPrimary,
+        primaryContainer = LockItColorTokens.Light.PrimaryContainer,
+        onPrimaryContainer = LockItColorTokens.Light.OnPrimaryContainer,
+        secondary = LockItColorTokens.Light.Secondary,
+        onSecondary = LockItColorTokens.Light.OnSecondary,
+        secondaryContainer = LockItColorTokens.Light.SecondaryContainer,
+        onSecondaryContainer = LockItColorTokens.Light.OnSecondaryContainer,
+        tertiary = LockItColorTokens.Light.Tertiary,
+        onTertiary = LockItColorTokens.Light.OnTertiary,
+        tertiaryContainer = LockItColorTokens.Light.TertiaryContainer,
+        onTertiaryContainer = LockItColorTokens.Light.OnTertiaryContainer,
+        error = LockItColorTokens.Light.Error,
+        onError = LockItColorTokens.Light.OnError,
+        errorContainer = LockItColorTokens.Light.ErrorContainer,
+        onErrorContainer = LockItColorTokens.Light.OnErrorContainer,
+        background = LockItColorTokens.Light.Background,
+        onBackground = LockItColorTokens.Light.OnBackground,
+        surface = LockItColorTokens.Light.Surface,
+        onSurface = LockItColorTokens.Light.OnSurface,
+        surfaceVariant = LockItColorTokens.Light.SurfaceVariant,
+        onSurfaceVariant = LockItColorTokens.Light.OnSurfaceVariant,
+        surfaceDim = LockItColorTokens.Light.SurfaceDim,
+        surfaceBright = LockItColorTokens.Light.SurfaceBright,
+        surfaceContainerLowest = LockItColorTokens.Light.SurfaceContainerLowest,
+        surfaceContainerLow = LockItColorTokens.Light.SurfaceContainerLow,
+        surfaceContainer = LockItColorTokens.Light.SurfaceContainer,
+        surfaceContainerHigh = LockItColorTokens.Light.SurfaceContainerHigh,
+        surfaceContainerHighest = LockItColorTokens.Light.SurfaceContainerHighest,
+        outline = LockItColorTokens.Light.Outline,
+        outlineVariant = LockItColorTokens.Light.OutlineVariant,
+        inverseSurface = LockItColorTokens.Light.InverseSurface,
+        inverseOnSurface = LockItColorTokens.Light.InverseOnSurface,
+        inversePrimary = LockItColorTokens.Light.InversePrimary,
+    )
+
+val LockItDarkColorScheme: ColorScheme =
+    darkColorScheme(
+        primary = LockItColorTokens.Dark.Primary,
+        onPrimary = LockItColorTokens.Dark.OnPrimary,
+        primaryContainer = LockItColorTokens.Dark.PrimaryContainer,
+        onPrimaryContainer = LockItColorTokens.Dark.OnPrimaryContainer,
+        secondary = LockItColorTokens.Dark.Secondary,
+        onSecondary = LockItColorTokens.Dark.OnSecondary,
+        secondaryContainer = LockItColorTokens.Dark.SecondaryContainer,
+        onSecondaryContainer = LockItColorTokens.Dark.OnSecondaryContainer,
+        tertiary = LockItColorTokens.Dark.Tertiary,
+        onTertiary = LockItColorTokens.Dark.OnTertiary,
+        tertiaryContainer = LockItColorTokens.Dark.TertiaryContainer,
+        onTertiaryContainer = LockItColorTokens.Dark.OnTertiaryContainer,
+        error = LockItColorTokens.Dark.Error,
+        onError = LockItColorTokens.Dark.OnError,
+        errorContainer = LockItColorTokens.Dark.ErrorContainer,
+        onErrorContainer = LockItColorTokens.Dark.OnErrorContainer,
+        background = LockItColorTokens.Dark.Background,
+        onBackground = LockItColorTokens.Dark.OnBackground,
+        surface = LockItColorTokens.Dark.Surface,
+        onSurface = LockItColorTokens.Dark.OnSurface,
+        surfaceVariant = LockItColorTokens.Dark.SurfaceVariant,
+        onSurfaceVariant = LockItColorTokens.Dark.OnSurfaceVariant,
+        surfaceDim = LockItColorTokens.Dark.SurfaceDim,
+        surfaceBright = LockItColorTokens.Dark.SurfaceBright,
+        surfaceContainerLowest = LockItColorTokens.Dark.SurfaceContainerLowest,
+        surfaceContainerLow = LockItColorTokens.Dark.SurfaceContainerLow,
+        surfaceContainer = LockItColorTokens.Dark.SurfaceContainer,
+        surfaceContainerHigh = LockItColorTokens.Dark.SurfaceContainerHigh,
+        surfaceContainerHighest = LockItColorTokens.Dark.SurfaceContainerHighest,
+        outline = LockItColorTokens.Dark.Outline,
+        outlineVariant = LockItColorTokens.Dark.OutlineVariant,
+        inverseSurface = LockItColorTokens.Dark.InverseSurface,
+        inverseOnSurface = LockItColorTokens.Dark.InverseOnSurface,
+        inversePrimary = LockItColorTokens.Dark.InversePrimary,
+    )
+
+val LockItAmoledColorScheme: ColorScheme =
+    LockItDarkColorScheme.copy(
+        primary = LockItColorTokens.Amoled.Primary,
+        onPrimary = LockItColorTokens.Amoled.OnPrimary,
+        primaryContainer = LockItColorTokens.Amoled.PrimaryContainer,
+        onPrimaryContainer = LockItColorTokens.Amoled.OnPrimaryContainer,
+        secondaryContainer = LockItColorTokens.Amoled.SecondaryContainer,
+        onSecondaryContainer = LockItColorTokens.Amoled.OnSecondaryContainer,
+        tertiaryContainer = LockItColorTokens.Amoled.TertiaryContainer,
+        onTertiaryContainer = LockItColorTokens.Amoled.OnTertiaryContainer,
+        error = LockItColorTokens.Amoled.Error,
+        onError = LockItColorTokens.Amoled.OnError,
+        errorContainer = LockItColorTokens.Amoled.ErrorContainer,
+        onErrorContainer = LockItColorTokens.Amoled.OnErrorContainer,
+        background = Color.Black,
+        surface = LockItColorTokens.Amoled.Surface,
+        surfaceDim = Color.Black,
+        surfaceContainerLowest = Color.Black,
+        surfaceContainerLow = LockItColorTokens.Amoled.SurfaceContainerLow,
+        surfaceContainer = LockItColorTokens.Amoled.SurfaceContainer,
+        surfaceContainerHigh = LockItColorTokens.Amoled.SurfaceContainerHigh,
+        surfaceContainerHighest = LockItColorTokens.Amoled.SurfaceContainerHighest,
+        onSurface = LockItColorTokens.Amoled.OnSurface,
+        onBackground = LockItColorTokens.Amoled.OnSurface,
+        onSurfaceVariant = LockItColorTokens.Amoled.OnSurfaceVariant,
+        outline = LockItColorTokens.Amoled.Outline,
+        outlineVariant = LockItColorTokens.Amoled.OutlineVariant,
+    )
+
+/**
+ * Derives an AMOLED color scheme from any dark scheme (e.g. dynamic dark on Android 12+),
+ * keeping accent roles while forcing pure-black base surfaces and near-black tonal tiers.
+ */
+fun amoledColorSchemeFrom(darkScheme: ColorScheme): ColorScheme = darkScheme.copy(
+    background = Color.Black,
+    surface = Color.Black,
+    surfaceDim = Color.Black,
+    surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = LockItColorTokens.Amoled.SurfaceContainerLow,
+    surfaceContainer = LockItColorTokens.Amoled.SurfaceContainer,
+    surfaceContainerHigh = LockItColorTokens.Amoled.SurfaceContainerHigh,
+    surfaceContainerHighest = LockItColorTokens.Amoled.SurfaceContainerHighest,
+)
