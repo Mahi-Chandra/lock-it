@@ -2,6 +2,16 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-03] - 2026-12-29
+
+### Added
+- `LockItTopBar` reusable top app bar component in `:core:designsystem` with Compose preview.
+- `ModalNavigationDrawer` navigation shell (`LockItNavShell`) with header (Lock It icon, title, close button) and pill-highlighted items: **Home**, **Apps**, **Custom Lock**, **Settings**.
+- `navigation-compose` `NavHost` with placeholder screens and smooth fade transitions.
+- Predictive back support (`enableOnBackInvokedCallback="true"` and drawer `BackHandler`) and edge-to-edge safe drawing insets.
+- Debug-only Design preview trigger moved to tapping **"Lock It"** in the drawer header 5 times (excluded from release builds).
+- Unit tests in `LockItDestinationTest` and Step 03 manual test checklist (`docs/test-step-03.md`).
+
 ## [step-02] - 2026-12-29
 
 ### Added
