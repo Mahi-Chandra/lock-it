@@ -2,6 +2,20 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-05] - 2026-12-29
+
+### Added
+- `:core:security` credential layer:
+  - `CredentialHasher` (PBKDF2-HMAC-SHA256, 210,000 iterations, random 16-byte salt, constant-time comparison).
+  - `PatternSerializer` (canonical validation and serialization for 3×3 pattern grids).
+  - `AndroidKeystoreSecretCipher` (AES-256-GCM key in Android Keystore).
+  - `FileCredentialStore` (encrypted blobs in `noBackupFilesDir` with SHA-256 filenames).
+  - `CredentialManager` (set, verify, delete, tampering/key-loss handling via `VerifyResult.NEEDS_RESET`).
+  - `BiometricHelper` (`BIOMETRIC_STRONG` availability check and `BiometricPrompt` wrapper).
+  - Hilt bindings in `SecurityModule`.
+- `<uses-permission android:name="android.permission.USE_BIOMETRIC" />` in `AndroidManifest.xml`.
+- Security unit tests (`CredentialHasherTest`, `PatternSerializerTest`, `CredentialManagerTest`) and `docs/test-step-05.md`.
+
 ## [step-04] - 2026-12-29
 
 ### Added
