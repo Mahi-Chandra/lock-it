@@ -2,6 +2,18 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-04] - 2026-12-29
+
+### Added
+- Domain models in `:core:model`: `AppRule`, `LockItSettings` (with `defaultTimeout = Timeout.TWO_MIN` and `PAUSED_INDEFINITELY`), and `InstalledApp`.
+- DataStore Preferences `SettingsRepository` and `DataStoreSettingsRepository` in `:core:data` with safe enum fallback parsing.
+- Room database (`LockItDatabase`), `AppRuleEntity`, `AppRuleDao`, `LockItTypeConverters`, `RoomAppRuleRepository`, and effective lock/timeout resolution helpers.
+- `InstalledAppsSource` querying launchable apps via manifest `<queries>` (no `QUERY_ALL_PACKAGES`), excluding Lock It itself, and observing package install/remove/replace broadcasts.
+- Hilt DI wiring (`DataProvidesModule`, `DataBindsModule`).
+- Live `themeMode` collection in `MainActivity` so theme switches apply instantly and persist.
+- Debug-only `InstalledAppsDebugScreen` accessible from the Design preview screen (excluded from release builds).
+- Unit tests for `DataStoreSettingsRepository`, `RoomAppRuleRepository`, and `LockItTypeConverters`, plus `docs/test-step-04.md`.
+
 ## [step-03] - 2026-12-29
 
 ### Added

@@ -38,10 +38,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.lockit.core.designsystem.component.LockItAppSwitchRow
 import com.lockit.core.designsystem.component.LockItBottomSheet
@@ -62,13 +64,38 @@ import com.lockit.core.designsystem.theme.LockItTheme
 import com.lockit.core.model.LockType
 import com.lockit.core.model.ThemeMode
 import com.lockit.core.model.Timeout
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.launch
 
 private val PreviewIconSize = 44.dp
 
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface DebugSettingsEntryPoint {
+    fun settingsRepository(): com.lockit.core.data.datastore.SettingsRepository
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DesignPreviewScreen(onClose: () -> Unit) {
-    var themeMode by remember { mutableStateOf(ThemeMode.LIGHT) }
+fun DesignPreviewScreen(
+    onClose: () -> Unit,
+    initialThemeMode: ThemeMode = ThemeMode.LIGHT,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val settingsRepository =
+        remember(context) {
+            EntryPointAccessors
+                .fromApplication(
+                    context.applicationContext,
+                    DebugSettingsEntryPoint::class.java,
+                ).settingsRepository()
+        }
+    var themeMode by remember(initialThemeMode) { mutableStateOf(initialThemeMode) }
+    var showInstalledApps by remember { mutableStateOf(false) }
     var useDynamic by remember { mutableStateOf(false) }
     var appLocked by remember { mutableStateOf(true) }
     var biometricEnabled by remember { mutableStateOf(true) }
@@ -77,6 +104,14 @@ fun DesignPreviewScreen(onClose: () -> Unit) {
     var selectedFilter by remember { mutableStateOf("Locked") }
     var showSheet by remember { mutableStateOf(false) }
     var selectedDrawer by remember { mutableStateOf("Home") }
+
+    if (showInstalledApps) {
+        InstalledAppsDebugScreen(
+            themeMode = themeMode,
+            onClose = { showInstalledApps = false },
+        )
+        return
+    }
 
     LockItTheme(themeMode = themeMode, dynamicColor = useDynamic) {
         Surface(
@@ -117,11 +152,19 @@ fun DesignPreviewScreen(onClose: () -> Unit) {
                             LockItThemeChoiceCard(
                                 mode = mode,
                                 selected = themeMode == mode,
-                                onClick = { themeMode = mode },
+                                onClick = {
+                                    themeMode = mode
+                                    scope.launch { settingsRepository.setThemeMode(mode) }
+                                },
                                 modifier = Modifier.weight(1f),
                             )
                         }
                     }
+                    LockItTonalButton(
+                        text = "View installed apps (debug)",
+                        onClick = { showInstalledApps = true },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                     LockItSettingRow(
                         icon = Icons.Rounded.Settings,
                         title = "Dynamic color (Android 12+)",
