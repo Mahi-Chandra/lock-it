@@ -80,10 +80,7 @@ interface DebugSettingsEntryPoint {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DesignPreviewScreen(
-    onClose: () -> Unit,
-    initialThemeMode: ThemeMode = ThemeMode.LIGHT,
-) {
+fun DesignPreviewScreen(onClose: () -> Unit, initialThemeMode: ThemeMode = ThemeMode.LIGHT) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val settingsRepository =
@@ -183,7 +180,10 @@ fun DesignPreviewScreen(
                     )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(LockItSpacing.GutterSm, Alignment.CenterHorizontally),
+                        horizontalArrangement = Arrangement.spacedBy(
+                            LockItSpacing.GutterSm,
+                            Alignment.CenterHorizontally,
+                        ),
                     ) {
                         LockItTimerChip(timeText = "04:28:15", paused = false)
                         LockItTimerChip(timeText = "14:32", paused = true)
@@ -358,10 +358,7 @@ fun DesignPreviewScreen(
 }
 
 @Composable
-private fun PreviewSection(
-    title: String,
-    content: @Composable () -> Unit,
-) {
+private fun PreviewSection(title: String, content: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(LockItSpacing.GutterSm)) {
         Text(
             text = title,

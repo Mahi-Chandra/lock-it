@@ -29,15 +29,11 @@ private val Context.lockItDataStore: DataStore<Preferences> by preferencesDataSt
 object DataProvidesModule {
     @Provides
     @Singleton
-    fun provideDataStore(
-        @ApplicationContext context: Context,
-    ): DataStore<Preferences> = context.lockItDataStore
+    fun provideDataStore(@ApplicationContext context: Context): DataStore<Preferences> = context.lockItDataStore
 
     @Provides
     @Singleton
-    fun provideDatabase(
-        @ApplicationContext context: Context,
-    ): LockItDatabase = Room
+    fun provideDatabase(@ApplicationContext context: Context): LockItDatabase = Room
         .databaseBuilder(
             context,
             LockItDatabase::class.java,

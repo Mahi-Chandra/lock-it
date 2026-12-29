@@ -7,11 +7,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
 
-enum class LockItDestination(
-    val route: String,
-    val label: String,
-    val icon: ImageVector,
-) {
+enum class LockItDestination(val route: String, val label: String, val icon: ImageVector) {
     HOME(
         route = "home",
         label = "Home",

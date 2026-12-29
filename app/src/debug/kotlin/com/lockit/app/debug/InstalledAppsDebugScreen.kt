@@ -48,10 +48,7 @@ interface DebugDataEntryPoint {
 }
 
 @Composable
-fun InstalledAppsDebugScreen(
-    themeMode: ThemeMode,
-    onClose: () -> Unit,
-) {
+fun InstalledAppsDebugScreen(themeMode: ThemeMode, onClose: () -> Unit) {
     val context = LocalContext.current
     val appsSource =
         remember(context) {

@@ -20,10 +20,7 @@ interface AppRuleRepository {
 
     suspend fun getRule(packageName: String): AppRule?
 
-    suspend fun setLocked(
-        packageName: String,
-        locked: Boolean,
-    )
+    suspend fun setLocked(packageName: String, locked: Boolean)
 
     suspend fun updateCustomRule(
         packageName: String,
@@ -35,23 +32,16 @@ interface AppRuleRepository {
     suspend fun resetToDefault(packageName: String)
 }
 
-fun resolveEffectiveLockType(
-    rule: AppRule?,
-    defaultLockType: LockType,
-): LockType = rule?.customLockType ?: defaultLockType
+fun resolveEffectiveLockType(rule: AppRule?, defaultLockType: LockType): LockType =
+    rule?.customLockType ?: defaultLockType
 
-fun resolveEffectiveTimeout(
-    rule: AppRule?,
-    defaultTimeout: Timeout,
-): Timeout = rule?.customTimeout ?: defaultTimeout
+fun resolveEffectiveTimeout(rule: AppRule?, defaultTimeout: Timeout): Timeout = rule?.customTimeout ?: defaultTimeout
 
 @Singleton
 class RoomAppRuleRepository
 @Inject
-constructor(
-    private val dao: AppRuleDao,
-) : AppRuleRepository {
-    override fun observeAllRules(): Flow<List<AppRule>> = dao.observeAll().map { entities -> entities.map { it.toDomain() } }
+constructor(private val dao: AppRuleDao) : AppRuleRepository {
+    override fun observeAllRules(): Flow<List<AppRule>> = dao.observeAll().map { list -> list.map { it.toDomain() } }
 
     override fun observeLockedCount(): Flow<Int> = dao.observeLockedCount()
 
@@ -59,10 +49,7 @@ constructor(
 
     override suspend fun getRule(packageName: String): AppRule? = dao.getRule(packageName)?.toDomain()
 
-    override suspend fun setLocked(
-        packageName: String,
-        locked: Boolean,
-    ) {
+    override suspend fun setLocked(packageName: String, locked: Boolean) {
         val existing = dao.getRule(packageName)
         val updated =
             existing?.copy(locked = locked)

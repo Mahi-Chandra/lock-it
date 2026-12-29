@@ -46,12 +46,7 @@ private val ThemeCheckIconSize = 16.dp
 private val LockIconBoxSize = 48.dp
 
 @Composable
-fun LockItThemeChoiceCard(
-    mode: ThemeMode,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun LockItThemeChoiceCard(mode: ThemeMode, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val label =
         when (mode) {
             ThemeMode.LIGHT -> "Light"

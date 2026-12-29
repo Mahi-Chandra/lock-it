@@ -31,11 +31,7 @@ import com.lockit.core.designsystem.theme.LockItTheme
 private val TimerIconSize = 20.dp
 
 @Composable
-fun LockItTimerChip(
-    timeText: String,
-    paused: Boolean,
-    modifier: Modifier = Modifier,
-) {
+fun LockItTimerChip(timeText: String, paused: Boolean, modifier: Modifier = Modifier) {
     val contentColor =
         if (paused) {
             MaterialTheme.colorScheme.tertiary
@@ -81,11 +77,7 @@ fun LockItTimerChip(
 }
 
 @Composable
-fun LockItStatusHeadline(
-    headline: String,
-    modifier: Modifier = Modifier,
-    supportingText: String? = null,
-) {
+fun LockItStatusHeadline(headline: String, modifier: Modifier = Modifier, supportingText: String? = null) {
     AnimatedContent(
         targetState = headline to supportingText,
         transitionSpec = {

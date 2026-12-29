@@ -21,6 +21,7 @@ subprojects {
             ktlint("1.5.0").editorConfigOverride(
                 mapOf(
                     "ktlint_standard_function-naming" to "disabled",
+                    "max_line_length" to "120",
                 ),
             )
         }

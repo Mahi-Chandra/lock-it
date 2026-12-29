@@ -22,9 +22,7 @@ import javax.inject.Singleton
 @Singleton
 class InstalledAppsSource
 @Inject
-constructor(
-    @ApplicationContext private val context: Context,
-) {
+constructor(@ApplicationContext private val context: Context) {
     private val packageManager: PackageManager = context.packageManager
 
     fun observeInstalledApps(): Flow<List<InstalledApp>> = callbackFlow {
@@ -32,10 +30,7 @@ constructor(
 
         val receiver =
             object : BroadcastReceiver() {
-                override fun onReceive(
-                    ctx: Context?,
-                    intent: Intent?,
-                ) {
+                override fun onReceive(ctx: Context?, intent: Intent?) {
                     trySend(loadLaunchableApps())
                 }
             }

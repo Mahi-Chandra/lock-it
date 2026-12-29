@@ -49,9 +49,8 @@ interface SettingsRepository {
 @Singleton
 class DataStoreSettingsRepository
 @Inject
-constructor(
-    private val dataStore: DataStore<Preferences>,
-) : SettingsRepository {
+constructor(private val dataStore: DataStore<Preferences>) :
+    SettingsRepository {
     override val settings: Flow<LockItSettings> =
         dataStore.data.map { prefs ->
             LockItSettings(

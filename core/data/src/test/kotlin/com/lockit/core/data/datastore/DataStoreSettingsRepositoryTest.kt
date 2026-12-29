@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
 package com.lockit.core.data.datastore
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory

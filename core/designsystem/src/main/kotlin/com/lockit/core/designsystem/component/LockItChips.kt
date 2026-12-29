@@ -27,12 +27,7 @@ import com.lockit.core.model.Timeout
 private val ChipCheckIconSize = 18.dp
 
 @Composable
-fun LockItFilterChip(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun LockItFilterChip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     FilterChip(
         selected = selected,
         onClick = onClick,
