@@ -2,6 +2,15 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-09] - 2026-12-30
+
+### Added
+- Reusable `CredentialInputPane` and `LockType` icon/label helpers in `:core:designsystem`.
+- **Custom Lock** list & per-app detail screens in `:feature:customlock` with search, custom rule subtitles (`"Default"` / `"Pattern · Immediately"`), lock type & timeout selectors, set + confirm custom credential flow, and **Reset to default**.
+- **Settings** screen in `:feature:settings` with instant **Light / Dark / AMOLED** theme cards, **Biometric unlock** toggle (with enrollment check), **Change default lock** flow (verify current → choose → set/confirm), **Default lock timeout** chips, and battery optimization guidance card.
+- Replaced the remaining placeholder destinations in `LockItNavShell`.
+- Added unit tests in `CustomLockViewModelTest` and `SettingsViewModelTest`, plus `docs/test-step-09.md`.
+
 ## [step-08] - 2026-12-30
 
 ### Added

@@ -51,12 +51,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.lockit.app.R
 import com.lockit.core.designsystem.component.LockItDrawerItem
-import com.lockit.core.designsystem.component.LockItTopBar
 import com.lockit.core.designsystem.theme.LockItMotion
 import com.lockit.core.designsystem.theme.LockItShapeTokens
 import com.lockit.core.designsystem.theme.LockItSpacing
 import com.lockit.feature.apps.AppsScreen
+import com.lockit.feature.customlock.CustomLockScreen
 import com.lockit.feature.home.HomeScreen
+import com.lockit.feature.settings.SettingsScreen
 import kotlinx.coroutines.launch
 
 private val DrawerWidth = 288.dp
@@ -133,18 +134,12 @@ fun LockItNavShell(
                     )
                 }
                 composable(LockItDestination.CUSTOM_LOCK.route) {
-                    PlaceholderDestinationScreen(
-                        topBarTitle = "Custom Lock",
-                        bodyText = "Custom Lock",
-                        supportingText = "Per-app rules placeholder",
+                    CustomLockScreen(
                         onOpenDrawer = { scope.launch { drawerState.open() } },
                     )
                 }
                 composable(LockItDestination.SETTINGS.route) {
-                    PlaceholderDestinationScreen(
-                        topBarTitle = "Settings",
-                        bodyText = "Settings",
-                        supportingText = "Theme and lock preferences placeholder",
+                    SettingsScreen(
                         onOpenDrawer = { scope.launch { drawerState.open() } },
                     )
                 }
@@ -236,49 +231,6 @@ private fun LockItDrawerContent(
                         onClick = { onSelectDestination(destination) },
                     )
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun PlaceholderDestinationScreen(
-    topBarTitle: String?,
-    bodyText: String,
-    supportingText: String,
-    onOpenDrawer: () -> Unit,
-) {
-    Column(
-        modifier =
-        Modifier
-            .fillMaxSize()
-            .safeDrawingPadding(),
-    ) {
-        LockItTopBar(
-            title = topBarTitle,
-            onOpenDrawer = onOpenDrawer,
-        )
-        Box(
-            modifier =
-            Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center,
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(LockItSpacing.GutterXs),
-            ) {
-                Text(
-                    text = bodyText,
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = supportingText,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
     }
