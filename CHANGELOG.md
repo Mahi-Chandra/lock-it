@@ -2,6 +2,15 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-10] - 2026-12-30
+
+### Added
+- Pure-Kotlin `LockDecisionEngine` in `:engine` with unit tests covering timeouts, per-app overrides, pause/resume, rapid switching, screen off, own-package/launcher handling, rotation, and reboot reset (`LockDecisionEngineTest`).
+- `ForegroundAppMonitor` (`UsageStatsManager.queryEvents`), `LockSessionTracker`, `ProtectionService` (foreground `specialUse`, stops polling while screen is off, low-importance notification), `ProtectionController`, `PauseAlarmScheduler` + `PauseResumeReceiver`, and `BootReceiver`.
+- Temporary full-screen `TempLockActivity` (`"Locked: <package>"` + **Unlock** button) bound via `LockLauncher` for Step 10 end-to-end device verification.
+- Manifest permissions: `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `RECEIVE_BOOT_COMPLETED` (still no `INTERNET` or `QUERY_ALL_PACKAGES`).
+- Auto-start hook in `MainActivity.onResume` and `docs/test-step-10.md`.
+
 ## [step-09] - 2026-12-30
 
 ### Added
