@@ -12,13 +12,13 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class TempLockLauncher
+class AppLockLauncher
 @Inject
 constructor(@ApplicationContext private val context: Context) : LockLauncher {
     override fun launchLockScreen(packageName: String) {
         val intent =
-            Intent(context, TempLockActivity::class.java).apply {
-                putExtra(TempLockActivity.EXTRA_PACKAGE_NAME, packageName)
+            Intent(context, LockActivity::class.java).apply {
+                putExtra(LockActivity.EXTRA_PACKAGE_NAME, packageName)
                 addFlags(
                     Intent.FLAG_ACTIVITY_NEW_TASK or
                         Intent.FLAG_ACTIVITY_SINGLE_TOP or
@@ -34,5 +34,5 @@ constructor(@ApplicationContext private val context: Context) : LockLauncher {
 abstract class EngineBindingModule {
     @Binds
     @Singleton
-    abstract fun bindLockLauncher(impl: TempLockLauncher): LockLauncher
+    abstract fun bindLockLauncher(impl: AppLockLauncher): LockLauncher
 }

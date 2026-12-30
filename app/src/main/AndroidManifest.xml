@@ -41,12 +41,12 @@
         </activity>
 
         <activity
-            android:name=".lock.TempLockActivity"
+            android:name=".lock.LockActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleTop"
             android:taskAffinity="com.lockit.app.lock"
-            android:theme="@style/Theme.LockIt" />
+            android:theme="@style/Theme.LockIt.LockScreen" />
 
         <service
             android:name="com.lockit.engine.ProtectionService"

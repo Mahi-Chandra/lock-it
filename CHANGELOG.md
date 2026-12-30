@@ -2,6 +2,16 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-11] - 2026-12-30
+
+### Added
+- Full `LockScreen` and `LockScreenViewModel` in `:feature:lockscreen` supporting **PIN**, **Pattern**, and **Password** inputs with per-app custom credential resolution, biometric button/auto-prompt, wrong-attempt shake animation, haptic feedback, and `"Protected by Lock It"` footer.
+- Real `LockActivity` (`FragmentActivity`) with translucent `Theme.LockIt.LockScreen`, Android 12+ window blur-behind with scrim fallback, `FLAG_SECURE`, `showWhenLocked`, `excludeFromRecents`, and Back-to-Home dismissal.
+- Unit tests in `LockScreenViewModelTest` and `docs/test-step-11.md`.
+
+### Removed
+- Temporary `TempLockActivity` from Step 10.
+
 ## [step-10] - 2026-12-30
 
 ### Added
