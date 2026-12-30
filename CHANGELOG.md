@@ -2,6 +2,15 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-07] - 2026-12-30
+
+### Added
+- `ProtectionState` enum (`PROTECTED`, `PAUSED`, `UNPROTECTED`) in `:core:model`.
+- Duration and locked-app count formatters in `:core:common` (`DurationFormatterTest`).
+- Reusable animated `Mascot` component in `:core:designsystem` with storyboard-driven idle loop (blink, wave, yawn, peek, subtle float), tap-to-wave reaction, lifecycle pause/resume, and reduce-motion support.
+- `HomeScreen` and `HomeViewModel` in `:feature:home` covering Protected, Paused (timed countdown & indefinite), and Unprotected states, pause duration bottom sheet (5m / 15m / 1h / indefinite), auto-resume on expired pause, and top bar shortcuts.
+- Wired `HomeScreen` into `LockItNavShell` with unit tests in `HomeViewModelTest` and `docs/test-step-07.md`.
+
 ## [step-06] - 2026-12-30
 
 ### Added

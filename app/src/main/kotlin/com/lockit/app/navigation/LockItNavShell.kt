@@ -55,6 +55,7 @@ import com.lockit.core.designsystem.component.LockItTopBar
 import com.lockit.core.designsystem.theme.LockItMotion
 import com.lockit.core.designsystem.theme.LockItShapeTokens
 import com.lockit.core.designsystem.theme.LockItSpacing
+import com.lockit.feature.home.HomeScreen
 import kotlinx.coroutines.launch
 
 private val DrawerWidth = 288.dp
@@ -77,6 +78,18 @@ fun LockItNavShell(
         scope.launch { drawerState.close() }
     }
 
+    val navigateTo: (LockItDestination) -> Unit = { destination ->
+        if (destination != currentDestination) {
+            navController.navigate(destination.route) {
+                popUpTo(navController.graph.findStartDestination().id) {
+                    saveState = true
+                }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+    }
+
     ModalNavigationDrawer(
         drawerState = drawerState,
         modifier = modifier,
@@ -86,15 +99,7 @@ fun LockItNavShell(
                 currentDestination = currentDestination,
                 onSelectDestination = { destination ->
                     scope.launch { drawerState.close() }
-                    if (destination != currentDestination) {
-                        navController.navigate(destination.route) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
+                    navigateTo(destination)
                 },
                 onClose = { scope.launch { drawerState.close() } },
                 onHeaderTitleTap = onDrawerTitleTap,
@@ -115,11 +120,10 @@ fun LockItNavShell(
                 popExitTransition = { fadeOut(LockItMotion.stateChangeSpec()) },
             ) {
                 composable(LockItDestination.HOME.route) {
-                    PlaceholderDestinationScreen(
-                        topBarTitle = null,
-                        bodyText = "Lock It",
-                        supportingText = "Home screen placeholder",
+                    HomeScreen(
                         onOpenDrawer = { scope.launch { drawerState.open() } },
+                        onNavigateApps = { navigateTo(LockItDestination.APPS) },
+                        onNavigateSettings = { navigateTo(LockItDestination.SETTINGS) },
                     )
                 }
                 composable(LockItDestination.APPS.route) {
