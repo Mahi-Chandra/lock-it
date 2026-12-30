@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.lockit.core.model.LockItSettings
@@ -21,6 +22,8 @@ object SettingsKeys {
     val DEFAULT_LOCK_TYPE = stringPreferencesKey("default_lock_type")
     val DEFAULT_TIMEOUT = stringPreferencesKey("default_timeout")
     val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
+    val ONBOARDING_STEP = intPreferencesKey("onboarding_step")
+    val PENDING_LOCK_TYPE = stringPreferencesKey("pending_lock_type")
     val PROTECTION_ENABLED = booleanPreferencesKey("protection_enabled")
     val PAUSED_UNTIL = longPreferencesKey("paused_until")
     val PROTECTION_STARTED_AT = longPreferencesKey("protection_started_at")
@@ -38,6 +41,10 @@ interface SettingsRepository {
     suspend fun setDefaultTimeout(timeout: Timeout)
 
     suspend fun setOnboardingDone(done: Boolean)
+
+    suspend fun setOnboardingStep(step: Int)
+
+    suspend fun setPendingLockType(lockType: LockType)
 
     suspend fun setProtectionEnabled(enabled: Boolean)
 
@@ -59,6 +66,8 @@ constructor(private val dataStore: DataStore<Preferences>) :
                 defaultLockType = prefs[SettingsKeys.DEFAULT_LOCK_TYPE].toEnumOrDefault(LockType.PIN),
                 defaultTimeout = prefs[SettingsKeys.DEFAULT_TIMEOUT].toEnumOrDefault(Timeout.TWO_MIN),
                 onboardingDone = prefs[SettingsKeys.ONBOARDING_DONE] ?: false,
+                onboardingStep = prefs[SettingsKeys.ONBOARDING_STEP] ?: 0,
+                pendingLockType = prefs[SettingsKeys.PENDING_LOCK_TYPE].toEnumOrDefault(LockType.PIN),
                 protectionEnabled = prefs[SettingsKeys.PROTECTION_ENABLED] ?: true,
                 pausedUntil = prefs[SettingsKeys.PAUSED_UNTIL] ?: 0L,
                 protectionStartedAt = prefs[SettingsKeys.PROTECTION_STARTED_AT] ?: 0L,
@@ -83,6 +92,14 @@ constructor(private val dataStore: DataStore<Preferences>) :
 
     override suspend fun setOnboardingDone(done: Boolean) {
         dataStore.edit { it[SettingsKeys.ONBOARDING_DONE] = done }
+    }
+
+    override suspend fun setOnboardingStep(step: Int) {
+        dataStore.edit { it[SettingsKeys.ONBOARDING_STEP] = step }
+    }
+
+    override suspend fun setPendingLockType(lockType: LockType) {
+        dataStore.edit { it[SettingsKeys.PENDING_LOCK_TYPE] = lockType.name }
     }
 
     override suspend fun setProtectionEnabled(enabled: Boolean) {

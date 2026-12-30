@@ -2,6 +2,18 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-06] - 2026-12-30
+
+### Added
+- Reusable credential input components in `:core:designsystem`: `PinDotsIndicator`, `PinNumericKeypad`, `PatternLockGrid`, and `PasswordLockInput` (with Compose previews).
+- 5-screen onboarding flow in `:feature:onboarding`: Welcome (waving mascot), Choose lock type, Set & confirm lock (PIN, Pattern, Password), Enable biometric (auto-skipped when unavailable), and Grant permissions + Done (celebrating mascot).
+- `PermissionStatusChecker` & `PermissionIntents` reading real system state for Usage access, Display over other apps, and Notifications, refreshing automatically on resume.
+- Onboarding resume persistence (`onboardingStep`, `pendingLockType`) in `SettingsRepository`.
+- Onboarding gate in `MainActivity` with zero-flicker loading before DataStore emits.
+- Debug-only **Reset onboarding (debug)** button in `DesignPreviewScreen`.
+- Manifest permissions: `PACKAGE_USAGE_STATS`, `SYSTEM_ALERT_WINDOW`, `POST_NOTIFICATIONS` (still no `INTERNET` or `QUERY_ALL_PACKAGES`).
+- Unit tests in `OnboardingViewModelTest` and `docs/test-step-06.md`.
+
 ## [step-05] - 2026-12-29
 
 ### Added

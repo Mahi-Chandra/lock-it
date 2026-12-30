@@ -162,6 +162,17 @@ fun DesignPreviewScreen(onClose: () -> Unit, initialThemeMode: ThemeMode = Theme
                         onClick = { showInstalledApps = true },
                         modifier = Modifier.fillMaxWidth(),
                     )
+                    LockItTonalButton(
+                        text = "Reset onboarding (debug)",
+                        onClick = {
+                            scope.launch {
+                                settingsRepository.setOnboardingStep(0)
+                                settingsRepository.setOnboardingDone(false)
+                                onClose()
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                     LockItSettingRow(
                         icon = Icons.Rounded.Settings,
                         title = "Dynamic color (Android 12+)",

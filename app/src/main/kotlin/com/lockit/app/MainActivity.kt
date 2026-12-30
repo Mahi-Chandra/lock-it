@@ -4,11 +4,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.lockit.app.debug.LockItAppEntry
 import com.lockit.core.data.datastore.SettingsRepository
-import com.lockit.core.model.LockItSettings
+import com.lockit.core.designsystem.theme.LockItTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -21,12 +24,18 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val settings by settingsRepository.settings.collectAsStateWithLifecycle(
-                initialValue = LockItSettings(),
-            )
-            LockItAppEntry(
-                themeMode = settings.themeMode,
-            )
+            val settings by settingsRepository.settings.collectAsStateWithLifecycle(initialValue = null)
+            val current = settings
+            if (current == null) {
+                LockItTheme {
+                    Surface(modifier = Modifier.fillMaxSize()) {}
+                }
+            } else {
+                LockItAppEntry(
+                    themeMode = current.themeMode,
+                    onboardingDone = current.onboardingDone,
+                )
+            }
         }
     }
 }

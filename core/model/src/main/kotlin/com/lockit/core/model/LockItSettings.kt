@@ -8,6 +8,8 @@ data class LockItSettings(
     val defaultLockType: LockType = LockType.PIN,
     val defaultTimeout: Timeout = Timeout.TWO_MIN,
     val onboardingDone: Boolean = false,
+    val onboardingStep: Int = 0,
+    val pendingLockType: LockType = LockType.PIN,
     val protectionEnabled: Boolean = true,
     val pausedUntil: Long = 0L,
     val protectionStartedAt: Long = 0L,
