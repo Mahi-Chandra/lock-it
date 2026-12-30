@@ -100,6 +100,25 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun healthIssue_flipsHomeToUnprotectedUntilCleared() = runTest {
+        settingsFlow.value = LockItSettings(protectionEnabled = true, pausedUntil = 0L)
+        val vm = createViewModel()
+
+        vm.uiState.test {
+            assertEquals(ProtectionState.PROTECTED, awaitItem().protectionState)
+
+            vm.setHealthIssue("Usage access is turned off")
+            val degraded = awaitItem()
+            assertEquals(ProtectionState.UNPROTECTED, degraded.protectionState)
+            assertEquals("Usage access is turned off", degraded.healthIssueMessage)
+
+            vm.setHealthIssue(null)
+            assertEquals(ProtectionState.PROTECTED, awaitItem().protectionState)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
     fun pauseSheet_opensAndDismisses() = runTest {
         val vm = createViewModel()
 

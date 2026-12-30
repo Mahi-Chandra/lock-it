@@ -2,6 +2,16 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-12] - 2026-12-30
+
+### Added
+- `ProtectionNotificationFormatter` (unit-tested) with live timed pause countdown (`"Paused · MM:SS left"`), indefinite pause, protected count, and revoked-permissions copy.
+- Screen-aware countdown ticker in `ProtectionService` so the notification stays synced with Home while paused and stops when the screen turns off.
+- Runtime revocation handling in `ProtectionService` for both Usage access and Display over other apps.
+- Live health check in `LockItNavShell` flipping **Home** to **Unprotected + Fix now** when permissions are missing or the protection service is stopped, recovering automatically once fixed.
+- Reusable **Keep Lock It running** screen (`KeepRunningScreen`) linked from **Fix now** and **Settings**, with live permission status, **Restart protection**, and OEM battery tips.
+- Unit test coverage in `HomeViewModelTest` and `docs/test-step-12.md`.
+
 ## [step-11] - 2026-12-30
 
 ### Added

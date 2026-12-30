@@ -70,6 +70,7 @@ import com.lockit.core.model.Timeout
 fun SettingsScreen(
     onOpenDrawer: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenReliabilityGuide: (() -> Unit)? = null,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -112,11 +113,15 @@ fun SettingsScreen(
                         onStartChangeDefaultLock = viewModel::startChangeDefaultLock,
                         onSelectTimeout = viewModel::selectDefaultTimeout,
                         onOpenAppSettings = {
-                            val intent =
-                                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                                    data = Uri.fromParts("package", context.packageName, null)
-                                }
-                            context.startActivity(intent)
+                            if (onOpenReliabilityGuide != null) {
+                                onOpenReliabilityGuide()
+                            } else {
+                                val intent =
+                                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                        data = Uri.fromParts("package", context.packageName, null)
+                                    }
+                                context.startActivity(intent)
+                            }
                         },
                     )
                 ChangeLockStage.VERIFY_CURRENT ->
@@ -368,7 +373,7 @@ private fun BatteryOptimizationCard(onOpenAppSettings: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             LockItTonalButton(
-                text = "Open app settings",
+                text = "Keep Lock It running",
                 onClick = onOpenAppSettings,
             )
         }

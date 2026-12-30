@@ -33,6 +33,7 @@ data class HomeUiState(
     val protectionStartedAt: Long = 0L,
     val pausedUntil: Long = 0L,
     val showPauseSheet: Boolean = false,
+    val healthIssueMessage: String? = null,
 )
 
 @HiltViewModel
@@ -44,6 +45,7 @@ constructor(
 ) : ViewModel() {
     private val showPauseSheet = MutableStateFlow(false)
     private val nowMillis = MutableStateFlow(System.currentTimeMillis())
+    private val healthIssueMessage = MutableStateFlow<String?>(null)
 
     val uiState: StateFlow<HomeUiState> =
         combine(
@@ -51,13 +53,14 @@ constructor(
             appRuleRepository.observeLockedCount(),
             showPauseSheet,
             nowMillis,
-        ) { settings, lockedCount, sheetVisible, now ->
+            healthIssueMessage,
+        ) { settings, lockedCount, sheetVisible, now, healthIssue ->
             val isPaused =
                 settings.pausedUntil == PAUSED_INDEFINITELY ||
                     (settings.pausedUntil > 0L && now < settings.pausedUntil)
             val state =
                 when {
-                    !settings.protectionEnabled -> ProtectionState.UNPROTECTED
+                    healthIssue != null || !settings.protectionEnabled -> ProtectionState.UNPROTECTED
                     isPaused -> ProtectionState.PAUSED
                     else -> ProtectionState.PROTECTED
                 }
@@ -67,12 +70,17 @@ constructor(
                 protectionStartedAt = settings.protectionStartedAt,
                 pausedUntil = settings.pausedUntil,
                 showPauseSheet = sheetVisible,
+                healthIssueMessage = healthIssue,
             )
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
             initialValue = HomeUiState(),
         )
+
+    fun setHealthIssue(message: String?) {
+        healthIssueMessage.value = message
+    }
 
     fun onTick(currentMillis: Long = System.currentTimeMillis()) {
         nowMillis.value = currentMillis

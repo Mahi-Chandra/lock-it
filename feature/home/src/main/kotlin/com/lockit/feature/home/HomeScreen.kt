@@ -73,12 +73,17 @@ fun HomeScreen(
     onNavigateApps: () -> Unit,
     onNavigateSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    healthIssueMessage: String? = null,
     onFixPermissions: (() -> Unit)? = null,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
     var clockMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+
+    LaunchedEffect(healthIssueMessage) {
+        viewModel.setHealthIssue(healthIssueMessage)
+    }
 
     LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -212,7 +217,7 @@ private fun resolveHomeCopy(state: HomeUiState): Pair<String, String> = when (st
         "Protection is paused" to note
     }
     ProtectionState.UNPROTECTED ->
-        "Your apps are not protected" to "Resume protection to lock your apps"
+        "Your apps are not protected" to (state.healthIssueMessage ?: "Resume protection to lock your apps")
 }
 
 @Composable

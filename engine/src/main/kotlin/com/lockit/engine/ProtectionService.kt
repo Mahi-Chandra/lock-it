@@ -13,6 +13,7 @@ import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.lockit.core.data.datastore.SettingsRepository
@@ -34,6 +35,7 @@ import javax.inject.Inject
 private const val NOTIFICATION_CHANNEL_ID = "lockit_protection"
 private const val NOTIFICATION_ID = 101
 private const val POLL_INTERVAL_MS = 300L
+private const val COUNTDOWN_TICK_MS = 1_000L
 
 @Suppress("TooManyFunctions")
 @AndroidEntryPoint
@@ -58,6 +60,7 @@ class ProtectionService : Service() {
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var pollJob: Job? = null
+    private var countdownJob: Job? = null
 
     @Volatile
     private var currentSettings: LockItSettings = LockItSettings()
@@ -76,12 +79,15 @@ class ProtectionService : Service() {
                         isScreenInteractive = false
                         sessionTracker.onScreenOff()
                         stopPolling()
+                        stopCountdownTicker()
                     }
                     Intent.ACTION_SCREEN_ON -> {
                         isScreenInteractive = true
                         foregroundAppMonitor.resetCursor()
                         evaluateExpiredPause()
+                        updateNotification()
                         startPolling()
+                        syncCountdownTicker()
                     }
                 }
             }
@@ -124,6 +130,7 @@ class ProtectionService : Service() {
     override fun onDestroy() {
         isRunning = false
         stopPolling()
+        stopCountdownTicker()
         unregisterScreenReceiver()
         serviceScope.cancel()
         super.onDestroy()
@@ -137,6 +144,7 @@ class ProtectionService : Service() {
                 val wasPaused = isCurrentlyPaused(currentSettings, System.currentTimeMillis())
                 currentSettings = settings
                 pauseAlarmScheduler.scheduleResume(settings.pausedUntil)
+                syncCountdownTicker()
                 updateNotification()
 
                 if (!settings.protectionEnabled) {
@@ -182,8 +190,44 @@ class ProtectionService : Service() {
         pollJob = null
     }
 
+    private fun syncCountdownTicker() {
+        val now = System.currentTimeMillis()
+        val hasTimedPause =
+            currentSettings.pausedUntil > 0L &&
+                currentSettings.pausedUntil != PAUSED_INDEFINITELY &&
+                currentSettings.pausedUntil > now
+        if (!hasTimedPause || !isScreenInteractive) {
+            stopCountdownTicker()
+            return
+        }
+        if (countdownJob?.isActive == true) return
+        countdownJob =
+            serviceScope.launch {
+                while (isActive && isScreenInteractive) {
+                    val tickNow = System.currentTimeMillis()
+                    if (isExpiredTimedPause(currentSettings, tickNow)) {
+                        evaluateExpiredPause(tickNow)
+                        break
+                    }
+                    updateNotification()
+                    delay(COUNTDOWN_TICK_MS)
+                }
+            }
+    }
+
+    private fun stopCountdownTicker() {
+        countdownJob?.cancel()
+        countdownJob = null
+    }
+
+    private fun hasRequiredPermissions(): Boolean =
+        foregroundAppMonitor.hasUsageAccess() && Settings.canDrawOverlays(this)
+
     private fun pollOnce() {
-        if (!foregroundAppMonitor.hasUsageAccess()) return
+        if (!hasRequiredPermissions()) {
+            updateNotification()
+            return
+        }
         val now = System.currentTimeMillis()
         val settings = currentSettings
         if (isExpiredTimedPause(settings, now)) {
@@ -262,13 +306,13 @@ class ProtectionService : Service() {
 
     private fun buildNotification(settings: LockItSettings, lockedCount: Int): Notification {
         val now = System.currentTimeMillis()
-        val paused = isCurrentlyPaused(settings, now)
         val contentText =
-            when {
-                paused -> "Protection is paused"
-                lockedCount == 1 -> "Lock It is protecting 1 app"
-                else -> "Lock It is protecting $lockedCount apps"
-            }
+            formatProtectionNotificationText(
+                settings = settings,
+                lockedCount = lockedCount,
+                nowMillis = now,
+                permissionsGranted = hasRequiredPermissions(),
+            )
 
         val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
         val pendingIntent =

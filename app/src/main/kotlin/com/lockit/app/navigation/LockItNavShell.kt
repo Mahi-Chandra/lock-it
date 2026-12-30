@@ -32,17 +32,24 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -50,6 +57,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.lockit.app.R
+import com.lockit.app.reliability.KeepRunningScreen
+import com.lockit.app.reliability.ReliabilityEntryPoint
 import com.lockit.core.designsystem.component.LockItDrawerItem
 import com.lockit.core.designsystem.theme.LockItMotion
 import com.lockit.core.designsystem.theme.LockItShapeTokens
@@ -58,6 +67,7 @@ import com.lockit.feature.apps.AppsScreen
 import com.lockit.feature.customlock.CustomLockScreen
 import com.lockit.feature.home.HomeScreen
 import com.lockit.feature.settings.SettingsScreen
+import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 
 private val DrawerWidth = 288.dp
@@ -74,6 +84,56 @@ fun LockItNavShell(
     val scope = rememberCoroutineScope()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = LockItDestination.fromRoute(backStackEntry?.destination?.route)
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val reliabilityEntryPoint =
+        remember(context) {
+            EntryPointAccessors.fromApplication(
+                context.applicationContext,
+                ReliabilityEntryPoint::class.java,
+            )
+        }
+    var showKeepRunning by remember { mutableStateOf(false) }
+    var healthIssueMessage by remember { mutableStateOf<String?>(null) }
+
+    fun evaluateHealth() {
+        val perms = reliabilityEntryPoint.permissionStatusChecker().check()
+        val controller = reliabilityEntryPoint.protectionController()
+        healthIssueMessage =
+            when {
+                !perms.usageAccess -> "Usage access is turned off"
+                !perms.displayOverApps -> "Display over other apps is turned off"
+                !controller.isServiceRunning() -> "Protection service stopped"
+                else -> null
+            }
+    }
+
+    DisposableEffect(lifecycleOwner) {
+        evaluateHealth()
+        val observer =
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    evaluateHealth()
+                }
+            }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    if (showKeepRunning) {
+        BackHandler {
+            showKeepRunning = false
+            evaluateHealth()
+        }
+        KeepRunningScreen(
+            onBack = {
+                showKeepRunning = false
+                evaluateHealth()
+            },
+            modifier = modifier,
+        )
+        return
+    }
 
     // Predictive back closes the drawer before exiting or popping navigation
     BackHandler(enabled = drawerState.isOpen) {
@@ -126,6 +186,8 @@ fun LockItNavShell(
                         onOpenDrawer = { scope.launch { drawerState.open() } },
                         onNavigateApps = { navigateTo(LockItDestination.APPS) },
                         onNavigateSettings = { navigateTo(LockItDestination.SETTINGS) },
+                        healthIssueMessage = healthIssueMessage,
+                        onFixPermissions = { showKeepRunning = true },
                     )
                 }
                 composable(LockItDestination.APPS.route) {
@@ -141,6 +203,7 @@ fun LockItNavShell(
                 composable(LockItDestination.SETTINGS.route) {
                     SettingsScreen(
                         onOpenDrawer = { scope.launch { drawerState.open() } },
+                        onOpenReliabilityGuide = { showKeepRunning = true },
                     )
                 }
             }
