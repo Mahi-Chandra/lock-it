@@ -2,6 +2,14 @@
 
 All notable changes to Lock It will be documented in this file.
 
+## [step-08] - 2026-12-30
+
+### Added
+- `AppIconCache` (`LruCache` with off-main-thread loading) in `:core:data` for smooth scrolling with 100+ apps.
+- Reusable `LockItSearchBar` pill component in `:core:designsystem` with clear button and previews.
+- **Apps** screen in `:feature:apps` (`AppsScreen`, `AppsViewModel`) with live search, **All / Locked / Unlocked** filter chips, persistent Room lock toggles, peeking mascot empty search state (**Clear search**), and empty filter states — no sort control.
+- Wired `AppsScreen` into `LockItNavShell` with unit tests in `AppsViewModelTest` and `docs/test-step-08.md`.
+
 ## [step-07] - 2026-12-30
 
 ### Added

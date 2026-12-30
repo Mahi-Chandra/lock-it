@@ -55,6 +55,7 @@ import com.lockit.core.designsystem.component.LockItTopBar
 import com.lockit.core.designsystem.theme.LockItMotion
 import com.lockit.core.designsystem.theme.LockItShapeTokens
 import com.lockit.core.designsystem.theme.LockItSpacing
+import com.lockit.feature.apps.AppsScreen
 import com.lockit.feature.home.HomeScreen
 import kotlinx.coroutines.launch
 
@@ -127,10 +128,7 @@ fun LockItNavShell(
                     )
                 }
                 composable(LockItDestination.APPS.route) {
-                    PlaceholderDestinationScreen(
-                        topBarTitle = "Apps",
-                        bodyText = "Apps",
-                        supportingText = "App locking list placeholder",
+                    AppsScreen(
                         onOpenDrawer = { scope.launch { drawerState.open() } },
                     )
                 }
